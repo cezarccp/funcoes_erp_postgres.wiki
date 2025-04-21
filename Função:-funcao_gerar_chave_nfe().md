@@ -143,7 +143,12 @@ BEGIN
 
     v_ano_mes := TO_CHAR(NEW.notcab_dhemi, 'YYMM');
     v_numero := LPAD(NEW.notcab_nnf::TEXT, 9, '0');
-    v_codigo_numerico := LPAD((FLOOR(random() * 100000000))::TEXT, 8, '0');
+    -- 10. Gerar código numérico aleatório de 8 dígitos se modelo 55 e fixo 00000001 se 65
+    IF NEW.notcab_mod = '55' THEN
+        v_codigo_numerico := LPAD((FLOOR(random() * 100000000))::TEXT, 8, '0');
+       ELSE
+        v_codigo_numerico := '00000001';
+    END IF;
 
     v_chave_nfe := public.funcao_montar_chave_nfe(
         v_cuf,
