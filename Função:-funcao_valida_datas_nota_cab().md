@@ -39,21 +39,62 @@ A função valida os seguintes cenários:
    - ❌ Não pode ser maior que a data atual.
    - ❌ Não pode ser maior que a data de entrega.
 
+6. **Se data de emissão não preenchida (`notcab_dhemi`)**
+   - ❌ Não permitir preencher data de saida ou entrada
+   - ❌ Não permitir preencher data de coleta
+   - ❌ Não permitir preencher data de entrega
+   - ❌ Não permitir preencher data de cancelamento
+
 ---
 
 ## 💾 Código da Função
 
 ```sql
-CREATE OR REPLACE FUNCTION public.funcao_valida_datas_nota_cab()
-RETURNS trigger AS
-$$
+CREATE OR REPLACE FUNCTION "public"."funcao_valida_datas_nota_cab"()
+  RETURNS "pg_catalog"."trigger" AS $BODY$
+
+DECLARE
+    v_data_emissao_invalida BOOLEAN;
+
 BEGIN
+    -- 📌 20/04/2025 - Validada e em funcionamento
+
+    v_data_emissao_invalida := (
+        NEW.notcab_dhemi IS NULL OR
+        NEW.notcab_dhemi::DATE < DATE '0001-01-02'
+    );
+    -- Caso data de emissão não tenha sido preenchida não permitir preencher nenhuma das colunas abaixo
+    IF v_data_emissao_invalida THEN
+        -- Bloqueia qualquer preenchimento se a data de emissão for inválida
+        IF NEW.notcab_dhsaient IS NOT NULL THEN
+            RAISE EXCEPTION 'Data de saída/entrada não pode ser informada quando a data de emissão não estiver preenchida'
+                        USING HINT = 'Verifique se a nota foi emitida ou caso seja uma nota de entrada se a data de emissão esta preenchid';
+        END IF;
+
+        IF NEW.notcab_dt_entrega IS NOT NULL THEN
+            RAISE EXCEPTION 'Data de entrega não pode ser informada quando a data de emissão não estiver preenchida'
+                        USING HINT = 'Verifique se a nota foi emitida ou caso seja uma nota de entrada se a data de emissão esta preenchid';
+        END IF;
+
+        IF NEW.notcab_dt_coleta IS NOT NULL THEN
+            RAISE EXCEPTION 'Data de coleta não pode ser informada quando a data de emissão não estiver preenchida'
+                        USING HINT = 'Verifique se a nota foi emitida ou caso seja uma nota de entrada se a data de emissão esta preenchid';
+        END IF;
+
+        IF NEW.notcab_dt_cancelamento IS NOT NULL THEN
+            RAISE EXCEPTION 'Data de cancelamento não pode ser informada quando a data de emissão não estiver preenchida'
+                        USING HINT = 'Verifique se a nota foi emitida ou caso seja uma nota de entrada se a data de emissão esta preenchid';
+        END IF;
+    END IF;
+                
+    -- 🔍 Verificação 1: A data de emissão não pode estar no futuro
     IF NEW.notcab_dhemi::DATE > CURRENT_DATE THEN
         RAISE EXCEPTION 
             'Data de emissão (%) não pode ser maior que a data atual (%)', 
             NEW.notcab_dhemi::DATE, CURRENT_DATE;
     END IF;
 
+    -- 🔍 Verificação 2: Datas não podem ser anteriores à data de emissão
     IF NEW.notcab_dhsaient IS NOT NULL AND NEW.notcab_dhsaient < NEW.notcab_dhemi::DATE THEN
         RAISE EXCEPTION 'Data de saída/entrada (%) não pode ser anterior à data de emissão (%)', 
             NEW.notcab_dhsaient, NEW.notcab_dhemi::DATE;
@@ -74,6 +115,7 @@ BEGIN
             NEW.notcab_dt_coleta, NEW.notcab_dhemi::DATE;
     END IF;
 
+    -- 🔍 Verificação 3: Datas não podem ser futuras
     IF NEW.notcab_dt_cancelamento IS NOT NULL AND NEW.notcab_dt_cancelamento > CURRENT_DATE THEN
         RAISE EXCEPTION 'Data de cancelamento (%) não pode ser maior que a data atual (%)', 
             NEW.notcab_dt_cancelamento, CURRENT_DATE;
@@ -89,6 +131,7 @@ BEGIN
             NEW.notcab_dt_coleta, CURRENT_DATE;
     END IF;
 
+    -- 🔍 Verificação 4: Coleta não pode ser posterior à entrega
     IF NEW.notcab_dt_coleta IS NOT NULL AND 
        NEW.notcab_dt_entrega IS NOT NULL AND 
        NEW.notcab_dt_coleta > NEW.notcab_dt_entrega THEN
@@ -96,6 +139,7 @@ BEGIN
             NEW.notcab_dt_coleta, NEW.notcab_dt_entrega;
     END IF;
 
+    -- 🔍 Verificação 5: Cancelamento incompatível com entrega ou coleta
     IF NEW.notcab_dt_entrega IS NOT NULL AND NEW.notcab_dt_cancelamento IS NOT NULL THEN
         RAISE EXCEPTION 'Não é permitido informar a data de cancelamento (%) quando a data de entrega (%) está preenchida',
             NEW.notcab_dt_cancelamento, NEW.notcab_dt_entrega;
@@ -106,12 +150,13 @@ BEGIN
             NEW.notcab_dt_cancelamento, NEW.notcab_dt_coleta;
     END IF;
 
+    -- ✅ Tudo validado com sucesso
     RETURN NEW;
 END;
-$$
-LANGUAGE plpgsql
-VOLATILE
-COST 100;
+$BODY$
+  LANGUAGE plpgsql VOLATILE
+  COST 100;
+
 ```
 
 ---
