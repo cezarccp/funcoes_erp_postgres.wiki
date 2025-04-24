@@ -1,55 +1,56 @@
-# Função de Trigger: Bloqueia alteração em nota_det se nota_cab estiver emitida ou cancelada
+
+# Função: `funcao_bloqueia_alteracao_nota_det`
 
 ## 📄 Descrição
+Função trigger criada para impedir alterações (`UPDATE`) ou remoções (`DELETE`) de registros na tabela `nota_det` quando a nota fiscal associada já foi **emitida** ou **cancelada**.
 
-Essa função em PL/pgSQL tem como objetivo garantir a integridade das operações fiscais impedindo que uma nota emitida ou cancelada tenha seus itens alterados. Atua sobre a tabela `nota_det` e valida o estado da `nota_cab` correspondente.
+## 🎯 Objetivo
+Assegurar a integridade dos dados impedindo modificações em notas que já foram concluídas em seu ciclo de vida.
 
-## ⚙️ Detalhes Técnicos
+## 🧠 Lógica da Função
+1. A função é executada antes de `DELETE` ou `UPDATE`.
+2. Obtém os dados da nota associada através do campo `notdet_id_nota_cab`.
+3. Se a nota já foi emitida (`notcab_dhemi IS NOT NULL`), ou cancelada (`notcab_dt_cancelamento IS NOT NULL`), lança uma exceção.
+4. Retorna `OLD` para `DELETE` e `NEW` para `UPDATE`, garantindo o comportamento correto da trigger.
 
-- **Tabela alvo da trigger:** `nota_det`
-- **Eventos:** `BEFORE INSERT OR UPDATE OR DELETE`
-- **Condição de bloqueio:**
-  - `nota_cab.notcab_dhemi IS NOT NULL` → nota já emitida
-  - `nota_cab.notcab_dt_cancelamento IS NOT NULL` → nota já cancelada
-
-## 📜 Código da função
+## ✅ Código
 
 ```sql
 CREATE OR REPLACE FUNCTION public.funcao_bloqueia_alteracao_nota_det()
-RETURNS TRIGGER AS $$
+RETURNS trigger AS
+$$
 DECLARE
-  v_dhemi timestamp;
-  v_dt_cancel date;
+  v_dhemi      nota_cab.notcab_dhemi%TYPE;              
+  v_dt_cancel  nota_cab.notcab_dt_cancelamento%TYPE;    
 BEGIN
-  -- Pegamos os dados da nota_cab associada
+  -- Obtemos os dados da nota associada (via NEW para UPDATE ou OLD para DELETE)
   SELECT notcab_dhemi, notcab_dt_cancelamento
-  INTO v_dhemi, v_dt_cancel
+    INTO v_dhemi, v_dt_cancel
   FROM public.nota_cab
   WHERE id = COALESCE(NEW.notdet_id_nota_cab, OLD.notdet_id_nota_cab);
 
-  -- Se emitida ou cancelada, não pode mexer na nota_det!
+  -- Verifica se a nota já foi emitida
   IF v_dhemi IS NOT NULL THEN
-    RAISE EXCEPTION 'Não é permitido alterar itens (nota_det) após emissão da nota fiscal (nota_cab.dhemi preenchido).';
+    RAISE EXCEPTION 'Não é permitida manutenção nos itens da nota após a sua emissão!';
+  -- Verifica se a nota já foi cancelada
   ELSIF v_dt_cancel IS NOT NULL THEN
-    RAISE EXCEPTION 'Não é permitido alterar itens (nota_det) de uma nota cancelada (nota_cab.dt_cancelamento preenchido).';
+    RAISE EXCEPTION 'Não é permitida manutenção nos itens da nota após o seu cancelamento!';
   END IF;
 
-  RETURN NEW; -- prossegue normalmente se tudo certo
+  -- Retorno adequado à operação
+  IF TG_OP = 'DELETE' THEN
+    RAISE NOTICE '>>> Retornando OLD para DELETE';
+    RETURN OLD;
+  ELSE
+    RAISE NOTICE '>>> Retornando NEW para UPDATE';
+    RETURN NEW;
+  END IF;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql VOLATILE;
 ```
 
-## 🔗 Código da Trigger
-
-```sql
-CREATE TRIGGER tg_funcao_bloqueia_alteracao_nota_det
-BEFORE INSERT OR UPDATE OR DELETE ON public.nota_det
-FOR EACH ROW
-EXECUTE FUNCTION public.funcao_bloqueia_alteracao_nota_det();
-```
-
-## 💬 Observações
-
-- **COALESCE** é utilizado para funcionar corretamente em todos os tipos de eventos (INSERT, UPDATE e DELETE).
-- A função é segura e impede qualquer tipo de alteração nos itens se a nota tiver sido emitida ou cancelada.
-
+## 🛡️ Boas práticas aplicadas
+- Verificação da existência de emissão/cancelamento.
+- Comando `RETURN` ajustado conforme o tipo da operação.
+- Mensagens de `NOTICE` para auditoria.
+- Comentários explicativos claros.
