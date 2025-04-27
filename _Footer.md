@@ -105,3 +105,24 @@ O portal pode ser facilmente publicado em:
 ---
 
 # 📜 FIM DO MANUAL
+
+
+
+# Portal de Documentação ERP PostgreSQL
+
+Organizando o conhecimento para impulsionar a excelência técnica 🚀
+
+## Sobre o Projeto
+
+Este portal tem como missão organizar, padronizar e democratizar o acesso à documentação técnica das funções do ERP PostgreSQL, garantindo agilidade e confiabilidade no desenvolvimento de sistemas corporativos.
+
+## Tecnologias Utilizadas
+
+- PostgreSQL 14
+- PL/pgSQL
+- HTML5 & CSS3
+- JavaScript Puro
+## Acesse a Documentação
+
+[📚 Ir para o Portal de Documentações](index_com_busca.html)
+[📊 Acessar Dashboard](dashboard.html)
