@@ -7,4 +7,4 @@ Bem-vindo à central de funções técnicas do projeto ERP - by Cezar
 - [funcao_wwd – Auditoria de Criação e Alteração via Sessão da Aplicação](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_wwd())
 - [funcao_montar_chave_nfe - Gerar Chave NF-e / NFC-e](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_gerar_chave_nfe())
 - [funcao_audit_log – Auditoria de operações (INSERT, UPDATE, DELETE)](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_audit_log())
-- [funcao_valor_por_extenso – Conversão de Números para Texto por Extenso](documentacao/documentacao_funcao_valor_por_extenso.html)
+- [funcao_valor_por_extenso – Conversão de Números para Texto por Extenso](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_valor_extenso())
