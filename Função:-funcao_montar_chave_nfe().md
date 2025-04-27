@@ -138,21 +138,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
-## Exemplo de Uso
-
-```sql
-SELECT funcao_montar_chave_nfe(
-    '35',
-    TO_CHAR(CURRENT_DATE, 'YYMM'),
-    '12.345.678/0001-95',
-    '55',
-    '1',
-    '1234',
-    '1',
-    '87654321'
-);
-```
----
 
 ## 📌 Observações
 
