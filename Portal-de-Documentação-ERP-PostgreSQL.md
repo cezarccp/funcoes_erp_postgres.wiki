@@ -1,0 +1,10 @@
+# Portal de Documentação ERP PostgreSQL
+
+Bem-vindo à central de funções técnicas do projeto ERP - by Cezar
+
+## Funções Documentadas
+
+- [funcao_wwd – Auditoria de Criação e Alteração via Sessão da Aplicação](documentacao/documentacao_funcao_wwd.html)
+- [funcao_montar_chave_nfe - Gerar Chave NF-e / NFC-e](documentacao/documentacao_funcao_montar_chave_nfe.html)
+- [funcao_audit_log – Auditoria de operações (INSERT, UPDATE, DELETE)](documentacao/documentacao_funcao_audit_log.html)
+- [funcao_valor_por_extenso – Conversão de Números para Texto por Extenso](documentacao/documentacao_funcao_valor_por_extenso.html)
