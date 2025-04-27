@@ -9,3 +9,4 @@ Bem-vindo à central de funções técnicas do projeto ERP - by Cezar
 - [funcao_audit_log – Auditoria de operações (INSERT, UPDATE, DELETE)](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_audit_log())
 - [funcao_valor_por_extenso – Conversão de Números para Texto por Extenso](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_valor_extenso())
 - [funcao_inverte_se_positivo – Inverte valores positivos ou qualquer valor conforme modo_reversao.](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_inverte_se_positivo)
+- [funcao_gerar_chave_nfe - ](https://github.com/cezarccp/funcoes_erp_postgres/wiki/Fun%C3%A7%C3%A3o:-funcao_gerar_chave_nfe())
