@@ -124,5 +124,5 @@ Este portal tem como missão organizar, padronizar e democratizar o acesso à do
 - JavaScript Puro
 ## Acesse a Documentação
 
-- [📚 Ir para o Portal de Documentação Funções][(index_com_busca.html)](https://github.com/cezarccp/funcoes_erp_postgres/wiki/001-%E2%80%90-Portal-de-Documenta%C3%A7%C3%A3o-ERP-PostgreSQL)
-- [📊 Ir para o Portal de Documentação Views](https://github.com/cezarccp/funcoes_erp_postgres/wiki/View:-view_funcoes_em_triggers)
+- [📚 Ir para o Portal de Documentação Funções](https://github.com/cezarccp/funcoes_erp_postgres/wiki/001-%E2%80%90-Portal-de-Documenta%C3%A7%C3%A3o-ERP-PostgreSQL)
+- [📊 Ir para o Portal de Documentação Views](https://github.com/cezarccp/funcoes_erp_postgres/wiki/002-%E2%80%90-Portal-de-Documenta%C3%A7%C3%A3o-ERP-PostgreSQL-%E2%80%90-View)
