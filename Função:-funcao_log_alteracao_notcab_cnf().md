@@ -9,23 +9,25 @@ Registrar automaticamente alterações realizadas na coluna **notcab_cnf** da ta
 CREATE OR REPLACE FUNCTION public.funcao_log_alteracao_notcab_cnf()
 RETURNS trigger AS $$
 BEGIN
-    -- Verifica se o valor de notcab_cnf foi alterado
-    IF (TG_OP = 'UPDATE') AND (NEW.notcab_cnf IS DISTINCT FROM OLD.notcab_cnf) THEN
-        -- Insere registro no log com valor antigo da coluna
-        INSERT INTO public.nota_chave_nfe_log (
-            notlogchv_id_nota_cab,
-            notlogchv_data_oco,
-            notlogchv_cnf
-        ) VALUES (
-            NEW.id,
-            CURRENT_TIMESTAMP,
-            OLD.notcab_cnf
-        );
-    END IF;
+  IF TG_OP = 'UPDATE'
+     AND NEW.notcab_cnf IS DISTINCT FROM OLD.notcab_cnf
+     AND OLD.notcab_cnf IS NOT NULL THEN
 
-    RETURN NEW;
+    INSERT INTO public.nota_chave_nfe_log (
+      notlogchv_id_nota_cab,
+      notlogchv_data_oco,
+      notlogchv_cnf
+    ) VALUES (
+      NEW.id,
+      CURRENT_TIMESTAMP,
+      OLD.notcab_cnf
+    );
+
+  END IF;
+
+  RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql VOLATILE COST 100;
 ```
 
 ## 🔗 Trigger Associada (recomendação)
