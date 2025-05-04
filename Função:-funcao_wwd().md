@@ -1,70 +1,64 @@
-## Descrição
-
-Função PL/pgSQL responsável por registrar automaticamente os campos de auditoria (quem criou, quando criou, quem alterou e quando alterou) nas tabelas da aplicação, utilizando como base a sessão da aplicação e não o usuário do banco de dados.
-
-## Recursos e Validações
-
+# 📄 Função: funcao_wwd
+---
+## 🎯 Descrição Completa
+Trigger que padroniza e preenche campos de auditoria e estado (quem_criou, quando_criou, quem_alterou, quando_alterou, ultima_acao, inativo) em tabelas de negócio.
+Usa como função auxiliar para identificar o nome do usuário logado no ERP: 
+---
+## 🧩 Detalhamento do Funcionamento
+- Recupera session_id e busca usuario_atual em temp_usuario.
+- Define ultima_acao de acordo com TG_OP.
+- Se INSERT, preenche quem_criou, quando_criou e seta inativo = false.
+- Se UPDATE, preenche quem_alterou e quando_alterou.
 - 🎯 Recuperação do usuário via variável de sessão app.session_id
 - 🛡️ Substituição segura para 'SISTEMA' caso usuário não encontrado
 - ⚡ Atualização automática dos campos de auditoria em INSERT e UPDATE
-- 📅 Controle de status ativo para novos registros (campo inativo como FALSE)
 
-`app.session_id`
-`inativo`
-## Código da Função
-
+---
+## ⚙️ Código SQL Completo
 ```sql
 CREATE OR REPLACE FUNCTION public.funcao_wwd()
-RETURNS trigger
-AS
-$BODY$
+RETURNS pg_catalog.trigger AS $BODY$
 DECLARE
     usuario_atual TEXT;
     session_id TEXT;
 BEGIN
-    -- Busca a sessão atual da aplicação
-    SELECT current_setting('app.session_id', TRUE) INTO session_id;
-
-    -- Busca o usuário correspondente à sessão
-    SELECT usuario INTO usuario_atual 
-    FROM temp_usuario 
-    WHERE usuario_uuid = session_id;
-
-    -- Se não encontrar usuário, define como 'SISTEMA'
+    SELECT current_setting('app.session_id', true) INTO session_id;
+    SELECT usuario INTO usuario_atual FROM temp_usuario WHERE usuario_uuid = session_id;
     usuario_atual := COALESCE(usuario_atual, 'SISTEMA');
 
-    -- Registra a ação executada
-    NEW.ultima_acao := CASE TG_OP 
-                           WHEN 'INSERT' THEN 'I'
-                           WHEN 'UPDATE' THEN 'U'
-                       END;
+    NEW.ultima_acao := CASE TG_OP
+        WHEN 'INSERT' THEN 'I'
+        WHEN 'UPDATE' THEN 'U'
+    END;
 
-    -- Se for inserção
-    IF (TG_OP = 'INSERT') THEN
+    IF TG_OP = 'INSERT' THEN
         NEW.quem_criou := usuario_atual;
         NEW.quando_criou := CURRENT_TIMESTAMP;
         NEW.inativo := FALSE;
-    END IF;
-
-    -- Se for alteração
-    IF (TG_OP = 'UPDATE') THEN 
+    ELSIF TG_OP = 'UPDATE' THEN
         NEW.quem_alterou := usuario_atual;
         NEW.quando_alterou := CURRENT_TIMESTAMP;
     END IF;
 
     RETURN NEW;
-END
+END;
 $BODY$
-LANGUAGE plpgsql 
-VOLATILE
+LANGUAGE plpgsql VOLATILE
 COST 100;
 ```
-## Exemplo de Uso
-
+---
+## 🧪 Gatilhos de Disparo
+- `CREATE TRIGGER trg_wwd_<tabela> BEFORE INSERT OR UPDATE ON <tabela> FOR EACH ROW EXECUTE FUNCTION public.funcao_wwd();`
+---
+## 🧪 Roteiro de Testes
+- Inserir nova linha e verificar campos quem_criou, quando_criou e inativo.
+- Atualizar linha e verificar campos quem_alterou e quando_alterou.
+- Verificar ultima_acao para ambos casos.
+---
+## 🧪 Testes Unitários Automáticos
 ```sql
--- Exemplo de criação de trigger usando a função funcao_wwd
-CREATE TRIGGER trg_exemplo_wwd
-BEFORE INSERT OR UPDATE ON tabela_exemplo
-FOR EACH ROW
-EXECUTE FUNCTION public.funcao_wwd();
+-- Teste INSERT
+INSERT INTO pedido(col1, col2, ...) VALUES(...);
+-- Teste UPDATE
+UPDATE pedido SET col1 = ... WHERE id = ...;
 ```
