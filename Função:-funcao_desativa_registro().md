@@ -9,6 +9,17 @@
 
 Função trigger que gerencia automaticamente os campos de inativação e reativação de registros usando o usuário da aplicação, identificado pela variável `app.session_id`.
 
+Essa função só pode ser usada nas tabelas que possuem as colunas:
+
+|Coluna|Função|
+|------|------|
+|quando_inativou|Data inativação|
+|quem_inativou|Usuário logado no sistema que inativou|
+|quando_reativou|Data da reativação|
+|quem_reativou|Usuário logado no sistema que inativou|
+|ultima_acao|Ultima ação executada|
+
+
 ---
 
 ## 🛠️ Código da Função
