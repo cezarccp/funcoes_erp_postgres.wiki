@@ -4,6 +4,16 @@
 Trigger que padroniza e preenche campos de auditoria e estado (quem_criou, quando_criou, quem_alterou, quando_alterou, ultima_acao, inativo) em tabelas de negócio.
 Usa como função auxiliar para identificar o nome do usuário logado no ERP: funcao_registrar_sessao()
 
+Essa função só pode ser utilizada nas tabelas que possuem as colunas:
+
+|Coluna|Função|
+|------|------|
+|quando_criou|Data do INSERT|
+|quem_criou|Usuário logado no sistema que inseriu|
+|quando_alterou|Data do último UPDATE|
+|quem_reativou|Usuário logado que fez última alteração|
+|ultima_acao|Ultima ação executada|
+
 ---
 ## 🧩 Detalhamento do Funcionamento
 - Recupera session_id e busca usuario_atual em temp_usuario.
