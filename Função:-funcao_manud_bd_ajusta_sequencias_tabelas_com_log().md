@@ -1,4 +1,4 @@
-# 📄 Função: funcao_ajusta_sequencias_tabelas_com_log
+# 📄 Função: funcao_manud_bd_ajusta_sequencias_tabelas_com_log
 
 ## 1. Descrição Completa
 
@@ -15,7 +15,7 @@ Essa função percorre todas as tabelas que possuem colunas definidas como SERIA
 ## 3. Código SQL Completo
 
 ```sql
-CREATE OR REPLACE FUNCTION public.funcao_ajusta_sequencias_tabelas_com_log()
+CREATE OR REPLACE FUNCTION public.funcao_manud_bd_ajusta_sequencias_tabelas_com_log()
   RETURNS void AS
 $BODY$
 DECLARE
