@@ -22,7 +22,7 @@ Valida códigos de barras EAN-8, EAN-13 e DUN-14, removendo espaços, assegurand
 
 ## 3. Código SQL Completo
 
-\`\`\`sql
+`sql
 CREATE OR REPLACE FUNCTION public.funcao_valida_ean(codigo text)
   RETURNS boolean AS $$
 DECLARE
@@ -53,7 +53,6 @@ BEGIN
     RETURN digito_calculado = digito_verificador;
 END;
 $$ LANGUAGE plpgsql VOLATILE COST 100;
-\`\`\`
 
 ---
 
