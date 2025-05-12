@@ -1,4 +1,4 @@
-# 📄 Função: funcao_corrige_inativo_default_e_nulos
+# 📄 Função: funcao_manud_bd_corrige_inativo_default_e_nulos
 
 **Objetivo:**
 Função utilitária que padroniza colunas booleanas chamadas `inativo` em todas as tabelas do banco, definindo `DEFAULT false` e atualizando valores `NULL` para `false`, assegurando consistência de dados.
@@ -27,7 +27,7 @@ Função utilitária que padroniza colunas booleanas chamadas `inativo` em todas
 ## ⚙️ Código SQL Completo
 
 ```plpgsql
-CREATE OR REPLACE FUNCTION public.funcao_corrige_inativo_default_e_nulos()
+CREATE OR REPLACE FUNCTION public.funcao_manud_bd_corrige_inativo_default_e_nulos()
 RETURNS void AS
 $BODY$
 DECLARE
