@@ -1,5 +1,5 @@
 
-# Documentação Técnica - funcao_listar_tabelas_para_vacuum
+# Documentação Técnica - funcao_manud_listar_tabelas_para_vacuum
 
 ## Função Estratégica para Auditoria de Necessidade de VACUUM
 
@@ -14,7 +14,7 @@ Lista tabelas com alta porcentagem de registros mortos, indicando necessidade de
 ## 🛠️ Código da Função
 
 ```sql
-CREATE OR REPLACE FUNCTION public.funcao_listar_tabelas_para_vacuum(p_percentual_alerta numeric DEFAULT 10)
+CREATE OR REPLACE FUNCTION public.funcao_manud_listar_tabelas_para_vacuum(p_percentual_alerta numeric DEFAULT 10)
 RETURNS TABLE(schema_tabela text, nome_tabela text, registros_vivos int8, registros_mortos int8, percentual_mortos numeric, tamanho_total text, alerta_visual text) AS $$
 BEGIN
     RETURN QUERY
