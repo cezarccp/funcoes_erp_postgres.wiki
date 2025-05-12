@@ -22,7 +22,7 @@ Valida códigos de barras EAN-8, EAN-13 e DUN-14, removendo espaços, assegurand
 
 ## 3. Código SQL Completo
 
-`sql
+```sql
 CREATE OR REPLACE FUNCTION public.funcao_valida_ean(codigo text)
   RETURNS boolean AS $$
 DECLARE
@@ -65,34 +65,24 @@ $$ LANGUAGE plpgsql VOLATILE COST 100;
 ## 5. Roteiro de Testes
 
 - **EAN-13 válido:**  
-  \`\`\`sql
   SELECT public.funcao_valida_ean('7896000617910');
-  \`\`\`
 - **EAN-13 inválido:**  
-  \`\`\`sql
   SELECT public.funcao_valida_ean('7896000617911');
-  \`\`\`
 - **EAN-8 com espaços:**  
-  \`\`\`sql
   SELECT public.funcao_valida_ean(' 73513535 ');
-  \`\`\`
 - **Formato inválido:**  
-  \`\`\`sql
   SELECT public.funcao_valida_ean('ABC123');
-  \`\`\`
 
 ---
 
 ## 6. Testes Unitários Automáticos
 
-\`\`\`plpgsql
 DO $$
 BEGIN
   RAISE NOTICE 'EAN-13 correto: %', public.funcao_valida_ean('7896000617910');
   RAISE NOTICE 'EAN-13 incorreto: %', public.funcao_valida_ean('7896000617911');
 END;
 $$;
-\`\`\`
 
 ---
 
