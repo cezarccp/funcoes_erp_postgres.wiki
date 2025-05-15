@@ -1,7 +1,7 @@
 # 📄 Função: funcao_extrai_posicao_financeira_pessoa_resumo
 
 **Objetivo:**  
-Recupera o resumo da posição financeira de uma pessoa (e empresa opcional), com totais de documentos, pagamentos, saldo pendente, valores vencidos e a vencer, e quantidade de parcelas em aberto.
+Recupera o resumo da posição financeira de uma pessoa (e empresa opcional), com totais de documentos, pagamentos, saldo pendente, valores vencidos e a vencer, e quantidade de parcelas em aberto. Passando parametro para pesquisar somente vencidos
 
 ---
 
