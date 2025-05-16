@@ -5,6 +5,9 @@
 **Objetivo:**  
 Sincronizar as colunas `notcab_dhemi`, `notcab_id_pessoa` e `notcab_dt_cancelamento` de `nota_cab` para `nota_det`, sinalizando a sessão via flag `app.sincronizando_nota` para ignorar bloqueios.
 
+Ver também:
+https://github.com/cezarccp/funcoes_erp_postgres/wiki/DOC:-Fun%C3%A7%C3%A3o-de-sincroniza%C3%A7%C3%A3o-nota_cab-x-nota_det-com-sincroniza%C3%A7%C3%A3o-data-de-emiss%C3%A3o-e-cancelamento
+
 ---
 
 ## 1. Descrição Completa
