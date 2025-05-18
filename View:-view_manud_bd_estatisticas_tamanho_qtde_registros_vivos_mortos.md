@@ -1,5 +1,5 @@
 
-# Documentação Técnica - view_estatisticas_tamanho_qtde_registros_vivos_mortos_tabelas
+# Documentação Técnica - view_manud_bd_estatisticas_tamanho_qtde_registros_vivos_mortos
 
 ## View de Monitoramento de Tabelas PostgreSQL
 
@@ -14,7 +14,7 @@ Lista todas as tabelas do banco de dados, exibindo a quantidade de registros viv
 ## 🛠️ Código da View
 
 ```sql
-CREATE OR REPLACE VIEW view_estatisticas_tamanho_qtde_registros_vivos_mortos_tabelas AS
+CREATE OR REPLACE VIEW view_manud_bd_estatisticas_tamanho_qtde_registros_vivos_mortos AS
 SELECT n.nspname AS schema_tabela,
        c.relname AS nome_tabela,
        COALESCE(s.n_live_tup, 0) AS registros_vivos,
