@@ -1,5 +1,5 @@
 
-# Documentação Técnica - view_funcoes_em_triggers
+# Documentação Técnica - view_manud_bd_lista_funcoes_x_triggers_x_tabelas
 
 ## View Estratégica para Auditoria de Funções e Triggers
 
@@ -14,7 +14,7 @@ Pesquisa todas as funções prefixadas com `funcao_%` que estão associadas a tr
 ## 🛠️ Código da View
 
 ```sql
-CREATE OR REPLACE VIEW view_funcoes_em_triggers AS
+CREATE OR REPLACE VIEW view_manud_bd_lista_funcoes_x_triggers_x_tabelas AS
 SELECT p.proname AS nome_funcao,
        tg.tgname AS nome_trigger,
        n.nspname AS schema_tabela,
